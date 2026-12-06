@@ -138,6 +138,8 @@ class Bot:
         if len(open_) > 20 or len(close) > 20:
             return '{"action":"hold"}'
         o, k = int(open_), int(close)
+        if o == 0 or k == 0:
+            return '{"action":"hold"}'
         if self.t0 is None:
             self.t0 = t
         self.step = (t - self.t0) // STEP_MS
